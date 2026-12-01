@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRẠM ĐÒI NỢ 4.0 — Cỗ Máy Tạo Trát Đòi Nợ & VietQR Siêu Viral</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700&display=swap');
+
+    :root {
+      --bg-cream: #FAF6EE;
+      --ink: #141414;
+      --stamp-red: #D92D20;
+      --gold: #F59E0B;
+      --mint: #10B981;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .brutal-card {
+      background: #FFFFFF;
+      border: 2px solid #141414;
+      box-shadow: 4px 4px 0 #141414;
+      border-radius: 14px;
+    }
+
+    .brutal-card-sm {
+      background: #FFFFFF;
+      border: 2px solid #141414;
+      box-shadow: 3px 3px 0 #141414;
+      border-radius: 10px;
+    }
+
+    .brutal-btn {
+      border: 2px solid #141414;
+      box-shadow: 3px 3px 0 #141414;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .brutal-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #141414;
+    }
+
+    .brutal-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #141414;
+    }
+
+    .brutal-input {
+      border: 2px solid #141414;
+      border-radius: 10px;
+      background: #FFFDF9;
+      transition: box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .brutal-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      box-shadow: 3px 3px 0 #141414;
+    }
+
+    .tab-active {
+      background-color: #141414 !important;
+      color: #FFFFFF !important;
+      box-shadow: 3px 3px 0 #D92D20;
+    }
+
+    .level-card-active {
+      background-color: #FEF3C7 !important;
+      border-color: #141414 !important;
+      box-shadow: 3px 3px 0 #D92D20 !important;
+    }
+
+    input[type="range"] {
+      accent-color: #D92D20;
+    }
+
+    #posterCanvas {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 2px solid #141414;
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-[#FAF6EE]/95 backdrop-blur border-b-2 border-[#141414]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-[#D92D20] border-2 border-[#141414] shadow-[2px_2px_0_#141414] flex items-center justify-center text-white font-black text-lg">
+          ₫
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-black text-lg sm:text-xl tracking-tight leading-none">TRẠM ĐÒI NỢ 4.0</h1>
+            <span id="proBadge" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#F59E0B] border border-[#141414] text-[#141414]">PRO UNLOCKED</span>
+          </div>
+          <p class="text-xs text-neutral-600 font-medium mt-0.5">Biến nỗi đau bị quỵt thành Trát Tòa Án &amp; VietQR siêu viral</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap" aria-label="Điều hướng chính">
+        <button id="tabBtnStudio" type="button" class="tab-btn tab-active brutal-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 bg-white text-[#141414]">
+          <i data-lucide="stamp" class="w-4 h-4"></i>
+          <span>Tạo Trát Đòi Nợ</span>
+        </button>
+        <button id="tabBtnMessages" type="button" class="tab-btn brutal-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 bg-white text-[#141414]">
+          <i data-lucide="message-square-quote" class="w-4 h-4"></i>
+          <span>Văn Mẫu Zalo</span>
+        </button>
+        <button id="tabBtnBusiness" type="button" class="tab-btn brutal-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 bg-white text-[#141414]">
+          <i data-lucide="trending-up" class="w-4 h-4"></i>
+          <span>Mô Hình Kiếm Tiền</span>
+        </button>
+        <button id="soundToggleBtn" type="button" title="Bật/tắt âm thanh" class="brutal-btn p-1.5 rounded-lg bg-white text-[#141414]" aria-label="Bật hoặc tắt âm thanh">
+          <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- TAB 1: STUDIO TẠO TRÁT ĐÒI NỢ -->
+    <section id="viewStudio" class="space-y-6">
+      <!-- Top Quick Strip -->
+      <div class="brutal-card p-4 bg-[#FEF3C7] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl" aria-hidden="true">🚨</span>
+          <div>
+            <p class="font-extrabold text-sm sm:text-base">Mùa cao điểm cuối năm: Đòi nợ văn minh nhưng không ai dám seen không rep!</p>
+            <p class="text-xs sm:text-sm text-neutral-700">Nhập tên con nợ + số tiền, tải ảnh HD (1080×1350) kèm mã QR chuyển khoản gửi thẳng Messenger/Zalo.</p>
+          </div>
+        </div>
+        <button id="randomPresetBtn" type="button" class="brutal-btn shrink-0 bg-white hover:bg-neutral-50 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+          <i data-lucide="dices" class="w-4 h-4 text-[#D92D20]"></i>
+          <span>Random Kịch Bản Gắt</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Form Controls -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Step 1: Choose Template Level -->
+          <div class="brutal-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-black text-base flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#141414] text-white text-xs flex items-center justify-center">1</span>
+                Chọn Cấp Độ Đòi Nợ
+              </h2>
+              <span class="text-xs font-bold text-neutral-500">4 mẫu ảnh HD 4:5</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="templateGrid">
+              <button type="button" data-template="receipt" class="template-card level-card-active text-left p-3.5 rounded-xl border-2 border-[#141414] bg-white transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-black uppercase tracking-wide text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md border border-emerald-700/30">Cấp 1 · Miễn phí</span>
+                  <span class="text-lg">🧾</span>
+                </div>
+                <p class="font-extrabold text-sm">Hóa Đơn Tình Nghĩa</p>
+                <p class="text-xs text-neutral-600 mt-0.5">Bill nhiệt siêu thị tính tiền gốc + phí giữ hòa khí.</p>
+              </button>
+
+              <button type="button" data-template="notice" class="template-card text-left p-3.5 rounded-xl border-2 border-[#141414] bg-white transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-black uppercase tracking-wide text-sky-700 bg-sky-100 px-2 py-0.5 rounded-md border border-sky-700/30">Cấp 2 · Miễn phí</span>
+                  <span class="text-lg">📋</span>
+                </div>
+                <p class="font-extrabold text-sm">Thông Báo Cà Khịa</p>
+                <p class="text-xs text-neutral-600 mt-0.5">Phong cách bản tin chung cư + thanh đo kiên nhẫn.</p>
+              </button>
+
+              <button type="button" data-template="court" class="template-card text-left p-3.5 rounded-xl border-2 border-[#141414] bg-white transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-black uppercase tracking-wide text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-700/40 flex items-center gap-1">
+                    <i data-lucide="crown" class="w-3 h-3"></i> Cấp 3 · Pro 9k
+                  </span>
+                  <span class="text-lg">⚖️</span>
+                </div>
+                <p class="font-extrabold text-sm">Trát Tòa Án Bạn Bè</p>
+                <p class="text-xs text-neutral-600 mt-0.5">Công văn đỏ-vàng + con dấu mộc tròn cực uy tín.</p>
+              </button>
+
+              <button type="button" data-template="news" class="template-card text-left p-3.5 rounded-xl border-2 border-[#141414] bg-white transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-black uppercase tracking-wide text-red-700 bg-red-100 px-2 py-0.5 rounded-md border border-red-700/40 flex items-center gap-1">
+                    <i data-lucide="flame" class="w-3 h-3"></i> Cấp 4 · Pro 19k
+                  </span>
+                  <span class="text-lg">📺</span>
+                </div>
+                <p class="font-extrabold text-sm">Bản Tin Breaking News</p>
+                <p class="text-xs text-neutral-600 mt-0.5">Tin nóng 24H truy tìm người "mất trí nhớ tạm thời".</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Debtor & Debt Details -->
+          <div class="brutal-card p-5 space-y-4">
+            <h2 class="font-black text-base flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[#141414] text-white text-xs flex items-center justify-center">2</span>
+              Hồ Sơ Khoản Nợ
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="debtorName" class="block text-xs font-extrabold uppercase tracking-wide mb-1.5">Tên "Con Nợ" (hoặc biệt danh)</label>
+                <input id="debtorName" type="text" value="Nguyễn Văn Quên" maxlength="40" class="brutal-input w-full px-3 py-2 text-sm font-semibold" />
+              </div>
+              <div>
+                <label for="creditorName" class="block text-xs font-extrabold uppercase tracking-wide mb-1.5">Tên Chủ Nợ (Bạn)</label>
+                <input id="creditorName" type="text" value="Thành (Chủ Nợ Hiền Lành)" maxlength="40" class="brutal-input w-full px-3 py-2 text-sm font-semibold" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="debtAmount" class="block text-xs font-extrabold uppercase tracking-wide">Số tiền nợ (VNĐ)</label>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" data-amount="200000" class="amount-chip text-[11px] font-bold px-2 py-0.5 rounded-md border border-[#141414] bg-[#FAF6EE] hover:bg-[#FEF3C7]">200k</button>
+                  <button type="button" data-amount="500000" class="amount-chip text-[11px] font-bold px-2 py-0.5 rounded-md border border-[#141414] bg-[#FAF6EE] hover:bg-[#FEF3C7]">500k</button>
+                  <button type="button" data-amount="1500000" class="amount-chip text-[11px] font-bold px-2 py-0.5 rounded-md border border-[#141414] bg-[#FAF6EE] hover:bg-[#FEF3C7]">1.5tr</button>
+                  <button type="button" data-amount="5000000" class="amount-chip text-[11px] font-bold px-2 py-0.5 rounded-md border border-[#141414] bg-[#FAF6EE] hover:bg-[#FEF3C7]">5tr</button>
+                </div>
+              </div>
+              <input id="debtAmount" type="number" min="1000" step="10000" value="500000" class="brutal-input w-full px-3 py-2 text-base font-black text-[#D92D20]" />
+            </div>
+
+            <div>
+              <label for="debtReason" class="block text-xs font-extrabold uppercase tracking-wide mb-1.5">Lý do mượn (Lời hứa năm xưa)</label>
+              <input id="debtReason" type="text" value="Mượn đổ xăng + trả tiền lẩu, hứa 'cuối tuần có lương trả liền'" maxlength="85" class="brutal-input w-full px-3 py-2 text-sm font-medium" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="daysOverdue" class="text-xs font-extrabold uppercase tracking-wide">Số ngày quá hạn</label>
+                <span id="daysOverdueLabel" class="text-sm font-black text-[#D92D20]">47 ngày</span>
+              </div>
+              <input id="daysOverdue" type="range" min="1" max="365" value="47" class="w-full cursor-pointer" />
+              <div class="mt-2 p-2.5 rounded-lg bg-[#FAF6EE] border border-[#141414]/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-neutral-700">Lãi suất tình nghĩa quy đổi:</span>
+                <span id="interestBadge" class="font-black text-[#D92D20]">3 ly trà sữa full topping</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Bank / VietQR Info -->
+          <div class="brutal-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-black text-base flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#141414] text-white text-xs flex items-center justify-center">3</span>
+                Tài Khoản Nhận Tiền (Gắn QR lên Poster)
+              </h2>
+              <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer select-none">
+                <input id="includeQrToggle" type="checkbox" checked class="w-4 h-4 accent-[#D92D20]" />
+                <span>Hiện khung QR</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="bankName" class="block text-xs font-extrabold uppercase tracking-wide mb-1.5">Ngân hàng</label>
+                <select id="bankName" class="brutal-input w-full px-3 py-2 text-sm font-bold">
+                  <option value="MB">MB Bank</option>
+                  <option value="VCB">Vietcombank</option>
+                  <option value="TCB">Techcombank</option>
+                  <option value="ACB">ACB</option>
+                  <option value="TPB">TPBank</option>
+                  <option value="BIDV">BIDV</option>
+                  <option value="VPB">VPBank</option>
+                  <option value="MOMO">Ví MoMo</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="bankAccount" class="block text-xs font-extrabold uppercase tracking-wide mb-1.5">Số tài khoản / SĐT</label>
+                <input id="bankAccount" type="text" value="0367922568" maxlength="24" class="brutal-input w-full px-3 py-2 text-sm font-mono font-bold" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <p class="text-xs text-neutral-600">
+                <span class="font-bold text-[#141414]">Mẹo:</span> Ảnh xuất ra tích hợp sẵn thông tin chuyển khoản rõ nét + link VietQR để bạn dán kèm tin nhắn.
+              </p>
+              <button id="copyVietQrLinkBtn" type="button" class="text-xs font-extrabold text-[#D92D20] underline underline-offset-2 hover:text-black">
+                Copy link ảnh VietQR thật
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Poster Preview & Actions -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+          <div class="brutal-card p-4 bg-white">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-xs font-black uppercase tracking-wider">Xem Trước Poster HD (1080×1350)</span>
+              </div>
+              <span id="previewTierTag" class="text-[11px] font-black px-2 py-0.5 rounded-md border border-[#141414] bg-emerald-100">FREE</span>
+            </div>
+
+            <div class="relative">
+              <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+              <!-- Pro Lock Overlay (Only shown for Pro templates when not unlocked) -->
+              <div id="proLockOverlay" class="hidden absolute inset-0 rounded-[10px] bg-black/45 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center">
+                <div class="brutal-card p-5 max-w-xs bg-[#FAF6EE] space-y-3">
+                  <div class="w-12 h-12 mx-auto rounded-full bg-[#F59E0B] border-2 border-[#141414] flex items-center justify-center">
+                    <i data-lucide="lock" class="w-6 h-6 text-[#141414]"></i>
+                  </div>
+                  <h3 class="font-black text-base">Mẫu Pro Siêu Sát Thương!</h3>
+                  <p class="text-xs text-neutral-700 leading-relaxed">
+                    Mở khóa <strong>Trát Tòa Án</strong> &amp; <strong>Breaking News</strong> + xóa watermark chỉ với <strong>19.000đ</strong> (rẻ hơn 1 ly trà sữa).
+                  </p>
+                  <button id="openPaywallFromOverlayBtn" type="button" class="brutal-btn w-full py-2.5 rounded-xl bg-[#D92D20] text-white font-black text-sm">
+                    Mở Khóa Pro (19.000đ)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button id="downloadPngBtn" type="button" class="brutal-btn py-2.5 px-4 rounded-xl bg-[#141414] text-white font-black text-sm flex items-center justify-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Tải Ảnh PNG (HD)</span>
+              </button>
+              <button id="openPaywallBtn" type="button" class="brutal-btn py-2.5 px-4 rounded-xl bg-[#F59E0B] text-[#141414] font-black text-sm flex items-center justify-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span id="paywallBtnText">Xóa Watermark · 19k</span>
+              </button>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-[11px] text-neutral-500 font-semibold px-1">
+              <span id="generatedCounter">🔥 Đã có 1,428 trát được tạo tuần này</span>
+              <button id="tipDevBtn" type="button" class="text-[#D92D20] font-extrabold hover:underline">Đòi được nợ? Mời dev trà sữa ☕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VĂN MẪU ZALO / MESSENGER -->
+    <section id="viewMessages" class="hidden space-y-5">
+      <div class="brutal-card p-5 bg-[#FEF3C7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-black text-lg">Kho Tin Nhắn Đòi Nợ Tự Động (Cá Nhân Hóa)</h2>
+          <p class="text-xs sm:text-sm text-neutral-700 mt-0.5">Tự động điền tên <strong id="msgSummaryDebtor">Nguyễn Văn Quên</strong>, số tiền <strong id="msgSummaryAmount">500.000đ</strong> và <strong id="msgSummaryDays">47 ngày</strong> quá hạn. Bấm copy gửi kèm Poster!</p>
+        </div>
+        <button id="backToStudioBtn" type="button" class="brutal-btn bg-white px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shrink-0">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Sửa thông tin nợ</span>
+        </button>
+      </div>
+
+      <div id="messagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- TAB 3: MÔ HÌNH KIẾM TIỀN & KẾ HOẠCH DEPLOY CHO THÀNH -->
+    <section id="viewBusiness" class="hidden space-y-6">
+      <!-- Intro Banner -->
+      <div class="brutal-card p-5 bg-[#141414] text-white">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#F59E0B] text-[#141414] mb-2">FOUNDER BLUEPRINT · ZERO-ADS VIRAL MICRO-SAAS</span>
+            <h2 class="font-black text-xl sm:text-2xl">Tại sao ý tưởng "điên khùng" này thực sự kiếm ra tiền ở Việt Nam?</h2>
+            <p class="text-sm text-neutral-300 mt-1.5 max-w-3xl">
+              Nỗi đau phổ biến 100% (ai cũng từng cho mượn tiền rồi ngại đòi) + tính giải trí cực mạnh giúp <strong>con nợ tự share ảnh lên Threads/TikTok</strong> + giá vé 19.000đ quá nhỏ để đắn đo, thu tiền tự động qua VietQR/SePay với chi phí server gần như <strong>0đ</strong>.
+            </p>
+          </div>
+          <div class="shrink-0 bg-white/10 border border-white/20 rounded-xl p-3.5 text-center min-w-[170px]">
+            <p class="text-[11px] uppercase tracking-wider text-neutral-300 font-bold">Lợi nhuận ròng dự kiến</p>
+            <p id="kpiMonthlyProfitTop" class="text-2xl font-black text-[#F59E0B] mt-0.5">0đ</p>
+            <p class="text-[11px] text-emerald-400 font-bold mt-0.5">Biên lợi nhuận &gt; 95%</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Revenue Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 brutal-card p-5 space-y-4">
+          <h3 class="font-black text-base flex items-center gap-2">
+            <i data-lucide="calculator" class="w-5 h-5 text-[#D92D20]"></i>
+            Giả Lập Doanh Thu Thực Tế (Tháng)
+          </h3>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <label for="simViews">Lượt xem TikTok / Threads / tháng</label>
+              <span id="simViewsVal" class="font-black text-[#D92D20]">500,000 view</span>
+            </div>
+            <input id="simViews" type="range" min="50000" max="5000000" step="50000" value="500000" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <label for="simCtr">Tỷ lệ click vào web tạo ảnh (%)</label>
+              <span id="simCtrVal" class="font-black">3.5%</span>
+            </div>
+            <input id="simCtr" type="range" min="0.5" max="10" step="0.5" value="3.5" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <label for="simConv">Tỷ lệ mua gói Pro 19kđ (%)</label>
+              <span id="simConvVal" class="font-black text-emerald-700">4.0%</span>
+            </div>
+            <input id="simConv" type="range" min="0.5" max="15" step="0.5" value="4.0" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <label for="simTip">Tỷ lệ Tip trà sữa 15kđ sau khi đòi được (%)</label>
+              <span id="simTipVal" class="font-black text-amber-700">2.0%</span>
+            </div>
+            <input id="simTip" type="range" min="0" max="10" step="0.5" value="2.0" class="w-full" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2 border-t-2 border-dashed border-[#141414]/20">
+            <div class="p-3 rounded-xl bg-[#FAF6EE] border border-[#141414]">
+              <p class="text-[11px] font-bold text-neutral-600">User vào web/tháng</p>
+              <p id="simUsersOut" class="text-lg font-black mt-0.5">17,500</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FAF6EE] border border-[#141414]">
+              <p class="text-[11px] font-bold text-neutral-600">Đơn Pro + Tip/tháng</p>
+              <p id="simOrdersOut" class="text-lg font-black mt-0.5">1,050</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-700">
+              <p class="text-[11px] font-bold text-emerald-800">Doanh thu gộp</p>
+              <p id="simGrossOut" class="text-lg font-black text-emerald-700 mt-0.5">18.550.000đ</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-700">
+              <p class="text-[11px] font-bold text-amber-800">Chi phí (Domain+VPS)</p>
+              <p class="text-lg font-black text-amber-800 mt-0.5">~250.000đ</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 brutal-card p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-black text-base mb-1 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-[#D92D20]"></i>
+              Biểu Đồ Doanh Thu Dự Kiến 6 Tháng (Kèm Đỉnh Mùa Tết)
+            </h3>
+            <p class="text-xs text-neutral-600 mb-4">Tháng 1 &amp; Tháng 2 (cận Tết Nguyên Đán) là mùa đòi nợ cao điểm gấp 2.5× ngày thường tại Việt Nam.</p>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 48-Hour Launch Roadmap -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="brutal-card p-5 space-y-2.5">
+          <span class="inline-block text-xs font-black px-2.5 py-1 rounded-lg bg-[#FEF3C7] border border-[#141414]">Ngày 1 · 4 tiếng code</span>
+          <h4 class="font-black text-base">Deploy &amp; Gắn Thanh Toán Thật</h4>
+          <ul class="text-xs text-neutral-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li>Host frontend này lên <strong>Vercel</strong> (miễn phí) + mua tên miền gắt như <code>tratdoino.vn</code> hoặc <code>doino40.com</code>.</li>
+            <li>Viết 1 API nhỏ bằng <strong>ASP.NET Core</strong> (hoặc Next.js) nối webhook <strong>SePay / Casso</strong>: khách quét QR 19kđ kèm nội dung <code>DN8392</code> → backend tự bắn tín hiệu mở khóa Pro trong 3 giây.</li>
+            <li>Gắn link ảnh VietQR thật (<code>img.vietqr.io</code>) lên poster để con nợ quét là chuyển tiền ngay.</li>
+          </ul>
+        </div>
+
+        <div class="brutal-card p-5 space-y-2.5">
+          <span class="inline-block text-xs font-black px-2.5 py-1 rounded-lg bg-red-100 border border-[#141414]">Ngày 2 · Viral 0 đồng Ads</span>
+          <h4 class="font-black text-base">Kịch Bản Kéo 100k View Đầu Tiên</h4>
+          <ul class="text-xs text-neutral-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Video TikTok 15s:</strong> Quay cảnh bạn gửi "Trát Tòa Án Bạn Bè" cho đứa bạn nợ 500k + màn hình ting ting nhận tiền 2 phút sau. Hook: <em>"Tui vừa code web đòi nợ kiểu Tòa Án, gửi phát thằng bạn chuyển khoản liền..."</em></li>
+            <li><strong>Bài Threads:</strong> Đăng ảnh Breaking News + caption <em>"Tag đứa nợ bạn tiền từ tháng 6 vào đây để tui xuất trát miễn phí"</em>.</li>
+            <li>Watermark nhỏ <code>tratdoino.vn</code> ở góc ảnh tự kéo traffic dây chuyền.</li>
+          </ul>
+        </div>
+
+        <div class="brutal-card p-5 space-y-2.5">
+          <span class="inline-block text-xs font-black px-2.5 py-1 rounded-lg bg-emerald-100 border border-[#141414]">Tuần 2 · Nhân 3 Doanh Thu</span>
+          <h4 class="font-black text-base">Upsell Thêm Tính Năng Độc</h4>
+          <ul class="text-xs text-neutral-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Voice AI Đọc Trát (29kđ):</strong> Xuất file MP3 giọng phát thanh viên thời sự đọc đúng tên con nợ + số tiền để gửi voice Zalo.</li>
+            <li><strong>Gói Chủ Shop / Freelancer (49k/tháng):</strong> Quản lý danh sách khách công nợ + tự xuất hóa đơn nhắc lịch sự.</li>
+            <li><strong>Biến thể mùa vụ:</strong> "Sớ Táo Quân Đòi Nợ" (tháng Chạp), "Trát Đòi Lì Xì" (mùng 1 Tết), "Hóa Đơn Tình Phí" (Valentine).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Paywall / VietQR Simulation Modal -->
+  <div id="paywallModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="brutal-card bg-[#FAF6EE] max-w-md w-full p-6 relative animate-[fadeIn_0.15s_ease]">
+      <button id="closePaywallBtn" type="button" aria-label="Đóng hộp thoại" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-lg border-2 border-[#141414] bg-white flex items-center justify-center hover:bg-neutral-100">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="text-center space-y-2">
+        <span class="inline-block text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-[#F59E0B] border border-[#141414]">MỞ KHÓA TRỌN BỘ PRO</span>
+        <h3 id="modalTitle" class="font-black text-xl">Xóa Watermark &amp; Mở Khóa Cấp 3–4</h3>
+        <p id="modalSubtitle" class="text-xs text-neutral-700">Thanh toán 1 lần duy nhất <strong>19.000đ</strong> qua VietQR — dùng không giới hạn trong phiên.</p>
+      </div>
+
+      <div class="my-4 p-4 rounded-xl bg-white border-2 border-[#141414] flex flex-col items-center gap-2.5">
+        <canvas id="modalQrCanvas" width="180" height="180" class="rounded-lg border border-neutral-200"></canvas>
+        <div class="text-center text-xs space-y-0.5">
+          <p class="font-black text-sm text-[#D92D20]" id="modalAmountText">19.000 VNĐ</p>
+          <p class="text-neutral-600">Nội dung CK: <strong class="font-mono text-[#141414] bg-amber-100 px-1.5 py-0.5 rounded" id="modalOrderCode">DNPRO8842</strong></p>
+          <p class="text-[11px] text-neutral-500">SePay / Casso Webhook tự động xác nhận trong 3 giây</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <button id="simulatePaymentBtn" type="button" class="brutal-btn w-full py-2.5 rounded-xl bg-emerald-500 text-[#141414] font-black text-sm flex items-center justify-center gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>Giả Lập Đã Chuyển Khoản (Test Mở Khóa Ngay)</span>
+        </button>
+        <p class="text-[11px] text-center text-neutral-500">Đây là bản MVP demo — khi deploy thật chỉ cần nối webhook SePay vào nút này.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 brutal-card-sm bg-[#141414] text-white px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2">
+    <span id="toastText">Đã sao chép!</span>
+  </div>
+
+  <script>
+    // --- App State ---
+    const state = {
+      activeTab: 'studio',
+      template: 'receipt', // receipt | notice | court | news
+      debtorName: 'Nguyễn Văn Quên',
+      creditorName: 'Thành (Chủ Nợ Hiền Lành)',
+      debtAmount: 500000,
+      debtReason: "Mượn đổ xăng + trả tiền lẩu, hứa 'cuối tuần có lương trả liền'",
+      daysOverdue: 47,
+      bankName: 'MB',
+      bankAccount: '0367922568',
+      includeQr: true,
+      isPro: false,
+      soundEnabled: true,
+      modalMode: 'pro', // pro | tip
+      generatedCount: 1428,
+      sim: {
+        views: 500000,
+        ctr: 3.5,
+        conv: 4.0,
+        tip: 2.0
+      }
+    };
+
+    const PRESETS = [
+      {
+        debtorName: 'Trần Minh "Cuối Tuần Trả"',
+        creditorName: 'Thành Đẹp Trai',
+        debtAmount: 1500000,
+        debtReason: 'Ứng trước tiền đặt vé đi Đà Lạt từ hồi tháng 6 tới giờ chưa thấy tăm hơi',
+        daysOverdue: 168,
+        template: 'court'
+      },
+      {
+        debtorName: 'Lê Hoàng Mất Trí Nhớ',
+        creditorName: 'Chủ Nợ Khổ Tâm',
+        debtAmount: 350000,
+        debtReason: 'Ăn lẩu Haidilao bảo quên mang ví, hứa về nhà chuyển khoản liền',
+        daysOverdue: 29,
+        template: 'receipt'
+      },
+      {
+        debtorName: 'Phạm Tuấn Đứng Hình',
+        creditorName: 'Ngân Hàng Tình Nghĩa',
+        debtAmount: 5000000,
+        debtReason: 'Vay nóng đóng tiền trọ 3 ngày, nay đã tròn nửa năm vẫn up story đi café',
+        daysOverdue: 185,
+        template: 'news'
+      },
+      {
+        debtorName: 'Nguyễn Thị Seen Không Rep',
+        creditorName: 'Bạn Thân Hết Kiên Nhẫn',
+        debtAmount: 780000,
+        debtReason: 'Đặt hộ đôi giày sale 11.11, hàng về đi mòn đế rồi vẫn chưa thấy ting ting',
+        daysOverdue: 64,
+        template: 'notice'
+      },
+      {
+        debtorName: 'Võ Quốc Lặn Mất Tăm',
+        creditorName: 'Quỹ Từ Thiện Bất Đắc Dĩ',
+        debtAmount: 2000000,
+        debtReason: 'Mượn gấp chữa cháy cuối tháng, giờ tới cuối năm sắp đón giao thừa luôn rồi',
+        daysOverdue: 112,
+        template: 'court'
+      }
+    ];
+
+    let revenueChartInstance = null;
+    let toastTimer = null;
+
+    // --- Audio Helper (Web Audio API Ting-Ting) ---
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        if (type === 'ting') {
+          [880, 1318.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.36);
+          });
+        } else if (type === 'stamp') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.12);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        }
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    // --- Formatting Helpers ---
+    function formatVND(num) {
+      const n = Number(num) || 0;
+      return n.toLocaleString('vi-VN') + 'đ';
+    }
+
+    function getFunnyInterest(days, amount) {
+      const d = Number(days) || 1;
+      if (d <= 7) return '1 ly trà đá vỉa hè + 1 lời xin lỗi chân thành';
+      if (d <= 21) return '1 ly trà sữa trân châu đường đen size L';
+      if (d <= 45) return '2 ly trà sữa full topping + 1 dĩa bánh tráng trộn';
+      if (d <= 90) return '3 ly trà sữa + 1 chầu nướng vỉa hè';
+      if (d <= 180) return '1 nồi lẩu Haidilao + 5 năm tổn thọ tâm lý';
+      return '1 chỉ vàng tinh thần + vé VIP lên Story Close Friends';
+    }
+
+    function getPatiencePercent(days) {
+      const p = Math.max(2, Math.round(100 - (Number(days) || 0) * 0.65));
+      return p;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Không thể copy tự động, hãy chọn và copy thủ công.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // --- Deterministic QR Pattern Renderer (Canvas-safe, Zero CORS Taint) ---
+    function drawQrMatrix(ctx, x, y, size, seedStr) {
+      const modules = 21;
+      const cell = size / modules;
+      ctx.save();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(x, y, size, size);
+
+      // Hash seed
+      let hash = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash ^= seedStr.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const isFinder = (r, c) => {
+        return (r < 7 && c < 7) || (r < 7 && c >= modules - 7) || (r >= modules - 7 && c < 7);
+      };
+
+      const drawFinder = (fx, fy) => {
+        ctx.fillStyle = '#141414';
+        ctx.fillRect(x + fx * cell, y + fy * cell, 7 * cell, 7 * cell);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(x + (fx + 1) * cell, y + (fy + 1) * cell, 5 * cell, 5 * cell);
+        ctx.fillStyle = '#141414';
+        ctx.fillRect(x + (fx + 2) * cell, y + (fy + 2) * cell, 3 * cell, 3 * cell);
+      };
+
+      drawFinder(0, 0);
+      drawFinder(modules - 7, 0);
+      drawFinder(0, modules - 7);
+
+      ctx.fillStyle = '#141414';
+      for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+          if (isFinder(r, c)) continue;
+          if ((r === 7 && c < 8) || (c === 7 && r < 8)) continue;
+          const v = Math.imul(hash ^ (r * 31 + c * 17), 2654435761) >>> 0;
+          if ((v % 100) < 48) {
+            ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+
+      // Center VietQR-style mini badge
+      const badgeW = size * 0.28;
+      const badgeH = size * 0.16;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(x + (size - badgeW) / 2, y + (size - badgeH) / 2, badgeW, badgeH);
+      ctx.fillStyle = '#D92D20';
+      ctx.font = `900 ${Math.round(size * 0.085)}px Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('VietQR', x + size / 2, y + size / 2);
+      ctx.restore();
+    }
+
+    // --- Text Wrap Helper for Canvas ---
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      const words = String(text || '').split(' ');
+      let line = '';
+      let currentY = y;
+      let linesDrawn = 0;
+
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line ? line + ' ' + words[n] : words[n];
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          linesDrawn++;
+          if (maxLines && linesDrawn >= maxLines) {
+            ctx.fillText(line + '...', x, currentY);
+            return currentY + lineHeight;
+          }
+          ctx.fillText(line, x, currentY);
+          line = words[n];
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, currentY);
+        currentY += lineHeight;
+      }
+      return currentY;
+    }
+
+    // --- Main HD Canvas Poster Renderer (1080x1350) ---
+    function renderPoster() {
+      const canvas = document.getElementById('posterCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const debtor = (state.debtorName || 'Người Bạn Hay Quên').trim();
+      const creditor = (state.creditorName || 'Chủ Nợ').trim();
+      const amountText = formatVND(state.debtAmount);
+      const reason = (state.debtReason || 'Mượn gấp cuối tháng').trim();
+      const days = Number(state.daysOverdue) || 1;
+      const interest = getFunnyInterest(days, state.debtAmount);
+      const bank = state.bankName;
+      const acc = state.bankAccount || '0367922568';
+      const todayStr = new Date().toLocaleDateString('vi-VN');
+
+      if (state.template === 'receipt') {
+        // TEMPLATE 1: HÓA ĐƠN TÌNH NGHĨA (Thermal Receipt)
+        ctx.fillStyle = '#E5E7EB';
+        ctx.fillRect(0, 0, W, H);
+
+        // Receipt paper card
+        const px = 90, py = 70, pw = W - 180, ph = H - 140;
+        ctx.fillStyle = '#FFFDF7';
+        ctx.shadowColor = 'rgba(0,0,0,0.18)';
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 12;
+        ctx.fillRect(px, py, pw, ph);
+        ctx.shadowColor = 'transparent';
+
+        // Zigzag top & bottom
+        ctx.fillStyle = '#E5E7EB';
+        for (let zx = px; zx < px + pw; zx += 30) {
+          ctx.beginPath();
+          ctx.moveTo(zx, py);
+          ctx.lineTo(zx + 15, py + 16);
+          ctx.lineTo(zx + 30, py);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(zx, py + ph);
+          ctx.lineTo(zx + 15, py + ph - 16);
+          ctx.lineTo(zx + 30, py + ph);
+          ctx.fill();
+        }
+
+        // Header
+        ctx.fillStyle = '#141414';
+        ctx.textAlign = 'center';
+        ctx.font = '900 44px Inter, sans-serif';
+        ctx.fillText('SIÊU THỊ TÌNH NGHĨA 24/7', W / 2, py + 95);
+        ctx.font = '600 24px monospace';
+        ctx.fillStyle = '#525252';
+        ctx.fillText('HÓA ĐƠN THANH TOÁN NỢ NẦN (KHÔNG QUÊN ĐƯỢC ĐÂU)', W / 2, py + 140);
+        ctx.fillText(`Số bill: #TN-${days}0926  |  Ngày xuất: ${todayStr}`, W / 2, py + 178);
+
+        // Dashed divider
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([12, 10]);
+        ctx.beginPath();
+        ctx.moveTo(px + 55, py + 215);
+        ctx.lineTo(px + pw - 55, py + 215);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Customer info
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#141414';
+        ctx.font = '700 26px monospace';
+        ctx.fillText(`KHÁCH HÀNG VIP: ${debtor.toUpperCase()}`, px + 60, py + 275);
+        ctx.fillStyle = '#525252';
+        ctx.font = '600 24px monospace';
+        ctx.fillText(`CHỦ QUÁN (CHỦ NỢ): ${creditor}`, px + 60, py + 318);
+        ctx.fillText(`THỜI GIAN NỢ: Đã ủ men được ${days} ngày`, px + 60, py + 360);
+
+        // Line items
+        ctx.strokeStyle = '#141414';
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        ctx.moveTo(px + 55, py + 395);
+        ctx.lineTo(px + pw - 55, py + 395);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const items = [
+          ['1. Tiền gốc năm xưa', amountText],
+          ['2. Phí giữ hòa khí anh em', '0đ (Tặng)'],
+          ['3. Phí chờ đợi mòn mỏi', '0đ (Thương lắm)'],
+          ['4. Phí không đăng phốt Story', '0đ (Ưu đãi)']
+        ];
+        let iy = py + 455;
+        items.forEach(([label, val], idx) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = idx === 0 ? '#141414' : '#404040';
+          ctx.font = idx === 0 ? '800 28px monospace' : '600 24px monospace';
+          ctx.fillText(label, px + 60, iy);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = idx === 0 ? '#D92D20' : '#059669';
+          ctx.fillText(val, px + pw - 60, iy);
+          iy += 54;
+        });
+
+        // Reason box
+        ctx.fillStyle = '#FEF3C7';
+        ctx.fillRect(px + 55, iy + 5, pw - 110, 115);
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(px + 55, iy + 5, pw - 110, 115);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#141414';
+        ctx.font = '800 22px Inter, sans-serif';
+        ctx.fillText('GHI CHÚ LỜI HỨA:', px + 78, iy + 40);
+        ctx.font = '600 23px Inter, sans-serif';
+        ctx.fillStyle = '#404040';
+        drawWrappedText(ctx, `"${reason}"`, px + 78, iy + 74, pw - 156, 30, 2);
+
+        // Total Box
+        const ty = iy + 165;
+        ctx.fillStyle = '#141414';
+        ctx.fillRect(px + 55, ty, pw - 110, 110);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.font = '800 30px Inter, sans-serif';
+        ctx.fillText('TỔNG CẦN CHUYỂN:', px + 85, ty + 66);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#F59E0B';
+        ctx.font = '900 46px Inter, sans-serif';
+        ctx.fillText(amountText, px + pw - 85, ty + 68);
+
+        // QR & Bank footer
+        if (state.includeQr) {
+          const qy = ty + 135;
+          drawQrMatrix(ctx, px + 70, qy, 175, `${bank}|${acc}|${state.debtAmount}`);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#141414';
+          ctx.font = '900 26px Inter, sans-serif';
+          ctx.fillText('QUÉT ĐỂ THANH TOÁN NGAY', px + 275, qy + 42);
+          ctx.font = '700 25px monospace';
+          ctx.fillStyle = '#D92D20';
+          ctx.fillText(`${bank} — ${acc}`, px + 275, qy + 88);
+          ctx.fillStyle = '#404040';
+          ctx.font = '600 21px Inter, sans-serif';
+          ctx.fillText(`Chủ TK: ${creditor}`, px + 275, qy + 126);
+          ctx.fillText(`Lãi tình nghĩa: ${interest.slice(0, 34)}`, px + 275, qy + 160);
+        }
+      } else if (state.template === 'notice') {
+        // TEMPLATE 2: THÔNG BÁO CÀ KHỊA
+        ctx.fillStyle = '#0F172A';
+        ctx.fillRect(0, 0, W, H);
+
+        // Inner bright card
+        ctx.fillStyle = '#FAF6EE';
+        ctx.fillRect(54, 54, W - 108, H - 108);
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(54, 54, W - 108, H - 108);
+
+        // Top warning tape
+        ctx.fillStyle = '#F59E0B';
+        ctx.fillRect(54, 54, W - 108, 125);
+        ctx.fillStyle = '#141414';
+        ctx.textAlign = 'center';
+        ctx.font = '900 46px Inter, sans-serif';
+        ctx.fillText('THÔNG BÁO NHẮC NỢ LỊCH SỰ', W / 2, 122);
+        ctx.font = '700 23px Inter, sans-serif';
+        ctx.fillText('(PHIÊN BẢN CÒN THƯƠNG NÊN NÓI NHẸ)', W / 2, 160);
+
+        // Body
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#141414';
+        ctx.font = '800 32px Inter, sans-serif';
+        ctx.fillText(`Kính gửi đồng chí: ${debtor}`, 105, 255);
+
+        ctx.font = '600 26px Inter, sans-serif';
+        ctx.fillStyle = '#334155';
+        drawWrappedText(
+          ctx,
+          `Hệ thống trí nhớ của ${creditor} vừa phát hiện một khoản đầu tư không sinh lời đã nằm im trong tài khoản của bạn suốt ${days} ngày qua với lý do: "${reason}".`,
+          105, 315, W - 210, 40, 4
+        );
+
+        // Big Amount Card
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(105, 505, W - 210, 175);
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(105, 505, W - 210, 175);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#64748B';
+        ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText('SỐ TIỀN CẦN ĐƯỢC "TING TING" VỀ NHÀ', W / 2, 558);
+        ctx.fillStyle = '#D92D20';
+        ctx.font = '900 76px Inter, sans-serif';
+        ctx.fillText(amountText, W / 2, 646);
+
+        // Patience Progress Bar
+        const patience = getPatiencePercent(days);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#141414';
+        ctx.font = '800 26px Inter, sans-serif';
+        ctx.fillText(`ĐỘ KIÊN NHẪN CÒN LẠI CỦA CHỦ NỢ: ${patience}%`, 105, 748);
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.fillRect(105, 770, W - 210, 42);
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(105, 770, W - 210, 42);
+
+        ctx.fillStyle = patience > 40 ? '#F59E0B' : '#D92D20';
+        ctx.fillRect(108, 773, Math.max(24, ((W - 216) * patience) / 100), 36);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '700 22px Inter, sans-serif';
+        ctx.fillText(`Gợi ý lãi tình nghĩa: ${interest}`, 105, 855);
+
+        // Bank & QR Section
+        if (state.includeQr) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(105, 910, W - 210, 265);
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(105, 910, W - 210, 265);
+
+          drawQrMatrix(ctx, 135, 945, 195, `${bank}|${acc}|${state.debtAmount}`);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#141414';
+          ctx.font = '900 30px Inter, sans-serif';
+          ctx.fillText('CỔNG HOÀN NỢ 1 CHẠM', 365, 995);
+          ctx.fillStyle = '#D92D20';
+          ctx.font = '900 34px monospace';
+          ctx.fillText(`${bank}: ${acc}`, 365, 1052);
+          ctx.fillStyle = '#334155';
+          ctx.font = '700 24px Inter, sans-serif';
+          ctx.fillText(`Người nhận: ${creditor}`, 365, 1098);
+          ctx.font = '600 21px Inter, sans-serif';
+          ctx.fillText('Chuyển xong chụp bill để giữ vững tình bạn đẹp!', 365, 1142);
+        }
+      } else if (state.template === 'court') {
+        // TEMPLATE 3: TRÁT TÒA ÁN NHÂN DÂN BẠN BÈ (PRO)
+        ctx.fillStyle = '#FDF6E3';
+        ctx.fillRect(0, 0, W, H);
+
+        // Double decorative traditional border
+        ctx.strokeStyle = '#991B1B';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(60, 60, W - 120, H - 120);
+
+        // Formal parody header
+        ctx.fillStyle = '#991B1B';
+        ctx.textAlign = 'center';
+        ctx.font = '900 28px Inter, sans-serif';
+        ctx.fillText('CỘNG HÒA TÌNH BẠN — ĐỘC LẬP — TỰ DO — TRẢ NỢ', W / 2, 128);
+        ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText('TÒA ÁN NHÂN DÂN HỘI BẠN THÂN', W / 2, 168);
+
+        ctx.strokeStyle = '#991B1B';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 180, 190);
+        ctx.lineTo(W / 2 + 180, 190);
+        ctx.stroke();
+
+        // Main Title
+        ctx.fillStyle = '#B91C1C';
+        ctx.font = '900 62px Inter, sans-serif';
+        ctx.fillText('TRÁT TRIỆU TẬP TRẢ NỢ', W / 2, 282);
+        ctx.fillStyle = '#141414';
+        ctx.font = '700 24px Inter, sans-serif';
+        ctx.fillText(`Số: ${days}/2026/QĐ-ĐN  |  Ngày lập trát: ${todayStr}`, W / 2, 326);
+
+        // Details
+        ctx.textAlign = 'left';
+        ctx.font = '800 28px Inter, sans-serif';
+        ctx.fillStyle = '#141414';
+        ctx.fillText(`BỊ ĐƠN (CON NỢ): ${debtor.toUpperCase()}`, 105, 405);
+        ctx.fillText(`NGUYÊN ĐƠN (CHỦ NỢ): ${creditor}`, 105, 452);
+
+        ctx.font = '700 25px Inter, sans-serif';
+        ctx.fillStyle = '#7F1D1D';
+        ctx.fillText(`TỘI DANH: Giữ tiền hộ quá ${days} ngày không chịu hoàn trả.`, 105, 502);
+
+        ctx.fillStyle = '#1F2937';
+        ctx.font = '600 24px Inter, sans-serif';
+        drawWrappedText(ctx, `Tình tiết tăng nặng: Năm xưa hứa "${reason}" nhưng nay vẫn seen tin nhắn cực mượt.`, 105, 550, W - 210, 36, 3);
+
+        // Verdict Box
+        ctx.fillStyle = '#FEF2F2';
+        ctx.fillRect(105, 655, W - 210, 165);
+        ctx.strokeStyle = '#B91C1C';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(105, 655, W - 210, 165);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#991B1B';
+        ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText('PHÁN QUYẾT BẮT BUỘC THI HÀNH TRONG 24 GIỜ:', W / 2, 704);
+        ctx.fillStyle = '#B91C1C';
+        ctx.font = '900 72px Inter, sans-serif';
+        ctx.fillText(amountText, W / 2, 788);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#141414';
+        ctx.font = '700 22px Inter, sans-serif';
+        ctx.fillText('• Quá hạn 24h không thi hành: Tự động xét xử vắng mặt trên Story Close Friends.', 105, 870);
+        ctx.fillText(`• Án phí tình nghĩa khuyến nghị: ${interest}`, 105, 908);
+
+        // QR + Red Stamp
+        if (state.includeQr) {
+          drawQrMatrix(ctx, 110, 960, 200, `${bank}|${acc}|${state.debtAmount}`);
+          ctx.fillStyle = '#141414';
+          ctx.font = '900 27px Inter, sans-serif';
+          ctx.fillText('TÀI KHOẢN THI HÀNH ÁN:', 340, 1010);
+          ctx.fillStyle = '#B91C1C';
+          ctx.font = '900 34px monospace';
+          ctx.fillText(`${bank} · ${acc}`, 340, 1062);
+          ctx.fillStyle = '#374151';
+          ctx.font = '700 24px Inter, sans-serif';
+          ctx.fillText(`Chủ TK: ${creditor}`, 340, 1108);
+        }
+
+        // Red Circular Official-Style Parody Stamp
+        ctx.save();
+        ctx.translate(W - 210, 1055);
+        ctx.rotate(-0.22);
+        ctx.strokeStyle = 'rgba(185, 28, 28, 0.85)';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(0, 0, 108, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 92, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(185, 28, 28, 0.9)';
+        ctx.textAlign = 'center';
+        ctx.font = '900 22px Inter, sans-serif';
+        ctx.fillText('ĐÃ QUÁ HẠN', 0, -20);
+        ctx.font = '900 28px Inter, sans-serif';
+        ctx.fillText('TÌNH NGHĨA', 0, 14);
+        ctx.font = '800 18px Inter, sans-serif';
+        ctx.fillText('★ THI HÀNH NGAY ★', 0, 44);
+        ctx.restore();
+      } else {
+        // TEMPLATE 4: BREAKING NEWS (PRO)
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#0B1120');
+        grad.addColorStop(1, '#1E1B4B');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top Live Bar
+        ctx.fillStyle = '#DC2626';
+        ctx.fillRect(0, 0, W, 118);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.font = '900 40px Inter, sans-serif';
+        ctx.fillText('● LIVE | BẢN TIN ĐÒI NỢ 24H', 55, 74);
+
+        ctx.fillStyle = '#FACC15';
+        ctx.textAlign = 'right';
+        ctx.font = '900 28px monospace';
+        ctx.fillText(`CẤP ĐỘ: QUÁ HẠN ${days} NGÀY`, W - 55, 72);
+
+        // Headline Banner
+        ctx.fillStyle = '#FACC15';
+        ctx.fillRect(55, 165, W - 110, 74);
+        ctx.fillStyle = '#141414';
+        ctx.textAlign = 'center';
+        ctx.font = '900 36px Inter, sans-serif';
+        ctx.fillText('TIN KHẨN: TRUY TÌM NGƯỜI MẤT TRÍ NHỚ TẠM THỜI', W / 2, 215);
+
+        // Suspect Profile Box
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fillRect(55, 275, W - 110, 390);
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(55, 275, W - 110, 390);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText('NHÂN VẬT CHÍNH TRONG BẢN TIN HÔM NAY', W / 2, 330);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 62px Inter, sans-serif';
+        ctx.fillText(debtor.toUpperCase(), W / 2, 412);
+
+        ctx.fillStyle = '#F87171';
+        ctx.font = '900 84px Inter, sans-serif';
+        ctx.fillText(amountText, W / 2, 520);
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '600 24px Inter, sans-serif';
+        drawWrappedText(ctx, `Dấu hiệu nhận biết: ${reason}`, W / 2, 582, W - 190, 34, 2);
+
+        // Victim Statement
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.font = '800 26px Inter, sans-serif';
+        ctx.fillText(`Phát ngôn từ nạn nhân (${creditor}):`, 65, 738);
+        ctx.fillStyle = '#FDE047';
+        ctx.font = '700 28px Inter, sans-serif';
+        drawWrappedText(
+          ctx,
+          `"Tui không cần lãi, chỉ cần thấy thông báo ting ting ${amountText} hôm nay để còn kịp mua đồ Tết!"`,
+          65, 785, W - 130, 38, 3
+        );
+
+        // QR Box
+        if (state.includeQr) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(55, 910, W - 110, 250);
+          drawQrMatrix(ctx, 85, 935, 200, `${bank}|${acc}|${state.debtAmount}`);
+          ctx.fillStyle = '#141414';
+          ctx.font = '900 30px Inter, sans-serif';
+          ctx.fillText('ĐƯỜNG DÂY NÓNG HOÀN TIỀN', 320, 990);
+          ctx.fillStyle = '#DC2626';
+          ctx.font = '900 38px monospace';
+          ctx.fillText(`${bank} — ${acc}`, 320, 1052);
+          ctx.fillStyle = '#334155';
+          ctx.font = '700 24px Inter, sans-serif';
+          ctx.fillText(`Người thụ hưởng: ${creditor}`, 320, 1102);
+          ctx.fillText(`Lãi tình nghĩa: ${interest.slice(0, 36)}`, 320, 1138);
+        }
+
+        // Bottom News Ticker
+        ctx.fillStyle = '#DC2626';
+        ctx.fillRect(0, H - 110, W, 110);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.font = '900 28px Inter, sans-serif';
+        ctx.fillText('BREAKING:', 40, H - 46);
+        ctx.fillStyle = '#FEF08A';
+        ctx.font = '700 25px Inter, sans-serif';
+        ctx.fillText(`Cộng đồng mạng đang hồi hộp chờ ${debtor} sao kê chuyển khoản trong tối nay...`, 220, H - 46);
+      }
+
+      // Watermark for Free users
+      if (!state.isPro) {
+        ctx.save();
+        ctx.fillStyle = state.template === 'news' ? 'rgba(255,255,255,0.65)' : 'rgba(20,20,20,0.55)';
+        ctx.font = '800 22px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Tạo miễn phí tại TRẠM ĐÒI NỢ 4.0 · DoiNo40.vn', W - 45, H - 24);
+        ctx.restore();
+      }
+    }
+
+    // --- Render Zalo/Messenger Templates (Tab 2) ---
+    function renderMessagesTab() {
+      const debtor = state.debtorName || 'bạn';
+      const amount = formatVND(state.debtAmount);
+      const days = state.daysOverdue;
+      const bank = `${state.bankName} ${state.bankAccount}`;
+
+      document.getElementById('msgSummaryDebtor').textContent = debtor;
+      document.getElementById('msgSummaryAmount').textContent = amount;
+      document.getElementById('msgSummaryDays').textContent = `${days} ngày`;
+
+      const templates = [
+        {
+          badge: 'Cấp 1 · Ngây thơ vô số tội',
+          color: 'bg-emerald-100 text-emerald-800',
+          title: 'Hỏi thăm nhẹ nhàng nhưng có mục đích',
+          body: `Ê ${debtor} ơi, dạo này khỏe không? Tự nhiên nay ngồi dọn lại ví thấy trống trải quá, nhớ ra hồi cách đây ${days} ngày có gửi nhờ bên bạn ${amount}. Lúc nào rảnh ting ting qua ${bank} giúp tui nha, cảm ơn bạn hiền nhiều lắm! 🥰`
+        },
+        {
+          badge: 'Cấp 2 · Văn phong sếp gửi email',
+          color: 'bg-sky-100 text-sky-800',
+          title: 'Thông báo đối soát công nợ chuyên nghiệp',
+          body: `Dear ${debtor},\n\nHệ thống tài chính cá nhân của mình xin gửi thông báo đối soát khoản tạm ứng ${amount} (đã quá hạn ${days} ngày). Để đảm bảo KPI tình bạn không bị ảnh hưởng trong quý này, vui lòng hoàn tất chuyển khoản về ${bank} trước 23:59 hôm nay.\n\nTrân trọng,\n${state.creditorName}`
+        },
+        {
+          badge: 'Cấp 3 · Thơ lục bát cực thấm',
+          color: 'bg-amber-100 text-amber-800',
+          title: 'Văn thơ lai láng đòi tiền cuối năm',
+          body: `Gửi ${debtor} thân mến:\n\n"Năm xưa mượn đỡ ${amount}\nHứa rằng mấy bữa sẽ đền đủ ngay\nThế mà thấm thoát ${days} ngày\nTài khoản tui vẫn trắng tay đợi chờ..."\n\nSTK vẫn là ${bank} nha bạn ơi! 🙏`
+        },
+        {
+          badge: 'Cấp 4 · Tối hậu thư kèm Poster',
+          color: 'bg-red-100 text-red-800',
+          title: 'Chốt hạ 1 phát ăn ngay',
+          body: `Alo ${debtor}, Tòa án Nhân dân Hội Bạn Thân vừa xuất trát đòi ${amount} (quá hạn ${days} ngày) rồi nè. Tui gửi trước bản mềm qua đây cho tình cảm, chứ để bản này bay lên Story Close Friends thì hơi ngại á 😆 STK nhận tiền: ${bank}. Chuyển xong báo tui để tui hủy trát liền nha!`
+        }
+      ];
+
+      const grid = document.getElementById('messagesGrid');
+      grid.innerHTML = templates.map((t, idx) => `
+        <div class="brutal-card p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-md border border-[#141414]/20 ${t.color}">${t.badge}</span>
+            <h3 class="font-black text-base">${t.title}</h3>
+            <p class="text-sm text-neutral-700 whitespace-pre-line bg-[#FAF6EE] p-3.5 rounded-xl border border-[#141414]/15 leading-relaxed">${t.body}</p>
+          </div>
+          <button type="button" data-msg-idx="${idx}" class="copy-msg-btn brutal-btn w-full py-2.5 rounded-xl bg-[#141414] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copy Tin Nhắn Này</span>
+          </button>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.copy-msg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-msg-idx'));
+          copyText(templates[i].body, 'Đã copy tin nhắn! Dán qua Zalo/Messenger gửi kèm Poster ngay.');
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- Business Revenue Simulator & Chart (Tab 3) ---
+    function updateRevenueSim() {
+      const { views, ctr, conv, tip } = state.sim;
+      const users = Math.round(views * (ctr / 100));
+      const proOrders = Math.round(users * (conv / 100));
+      const tipOrders = Math.round(users * (tip / 100));
+      const gross = proOrders * 19000 + tipOrders * 15000;
+      const costs = 250000;
+      const net = Math.max(0, gross - costs);
+
+      document.getElementById('simViewsVal').textContent = views.toLocaleString('vi-VN') + ' view';
+      document.getElementById('simCtrVal').textContent = ctr.toFixed(1) + '%';
+      document.getElementById('simConvVal').textContent = conv.toFixed(1) + '%';
+      document.getElementById('simTipVal').textContent = tip.toFixed(1) + '%';
+
+      document.getElementById('simUsersOut').textContent = users.toLocaleString('vi-VN');
+      document.getElementById('simOrdersOut').textContent = (proOrders + tipOrders).toLocaleString('vi-VN');
+      document.getElementById('simGrossOut').textContent = formatVND(gross);
+      document.getElementById('kpiMonthlyProfitTop').textContent = formatVND(net);
+
+      // 6-month projection with Tet spike in Jan & Feb
+      const labels = ['Tháng 12', 'Tháng 1 (Cận Tết)', 'Tháng 2 (Tết)', 'Tháng 3', 'Tháng 4', 'Tháng 5'];
+      const multipliers = [1.0, 2.4, 1.8, 1.1, 1.25, 1.4];
+      const dataM = multipliers.map(m => Math.round((net * m) / 1000000 * 10) / 10);
+
+      const ctx = document.getElementById('revenueChart').getContext('2d');
+      if (revenueChartInstance) {
+        revenueChartInstance.data.datasets[0].data = dataM;
+        revenueChartInstance.update();
+      } else if (window.Chart) {
+        revenueChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Lợi nhuận ròng (Triệu VNĐ)',
+              data: dataM,
+              backgroundColor: ['#141414', '#D92D20', '#F59E0B', '#141414', '#141414', '#10B981'],
+              borderColor: '#141414',
+              borderWidth: 2,
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (c) => ` ${c.parsed.y} triệu VNĐ`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  callback: (v) => v + 'tr'
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // --- UI Sync ---
+    function syncUI() {
+      // Update template cards
+      document.querySelectorAll('.template-card').forEach(btn => {
+        const t = btn.getAttribute('data-template');
+        btn.classList.toggle('level-card-active', t === state.template);
+      });
+
+      const isProTemplate = state.template === 'court' || state.template === 'news';
+      const locked = isProTemplate && !state.isPro;
+
+      document.getElementById('proLockOverlay').classList.toggle('hidden', !locked);
+      const tierTag = document.getElementById('previewTierTag');
+      if (state.isPro) {
+        tierTag.textContent = 'PRO UNLOCKED';
+        tierTag.className = 'text-[11px] font-black px-2 py-0.5 rounded-md border border-[#141414] bg-[#F59E0B]';
+        document.getElementById('proBadge').classList.remove('hidden');
+        document.getElementById('paywallBtnText').textContent = 'Đã Mở Khóa Pro ✓';
+      } else if (isProTemplate) {
+        tierTag.textContent = 'PRO TEMPLATE';
+        tierTag.className = 'text-[11px] font-black px-2 py-0.5 rounded-md border border-[#141414] bg-red-100 text-red-800';
+      } else {
+        tierTag.textContent = 'FREE';
+        tierTag.className = 'text-[11px] font-black px-2 py-0.5 rounded-md border border-[#141414] bg-emerald-100';
+      }
+
+      document.getElementById('daysOverdueLabel').textContent = `${state.daysOverdue} ngày`;
+      document.getElementById('interestBadge').textContent = getFunnyInterest(state.daysOverdue, state.debtAmount);
+      document.getElementById('generatedCounter').textContent = `🔥 Đã có ${state.generatedCount.toLocaleString('vi-VN')} trát được tạo tuần này`;
+
+      renderPoster();
+      if (state.activeTab === 'messages') renderMessagesTab();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.getElementById('viewStudio').classList.toggle('hidden', tab !== 'studio');
+      document.getElementById('viewMessages').classList.toggle('hidden', tab !== 'messages');
+      document.getElementById('viewBusiness').classList.toggle('hidden', tab !== 'business');
+
+      document.getElementById('tabBtnStudio').classList.toggle('tab-active', tab === 'studio');
+      document.getElementById('tabBtnMessages').classList.toggle('tab-active', tab === 'messages');
+      document.getElementById('tabBtnBusiness').classList.toggle('tab-active', tab === 'business');
+
+      if (tab === 'messages') renderMessagesTab();
+      if (tab === 'business') updateRevenueSim();
+    }
+
+    function openPaywallModal(mode) {
+      state.modalMode = mode;
+      const modal = document.getElementById('paywallModal');
+      const code = (mode === 'tip' ? 'TIPDEV' : 'DNPRO') + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('modalOrderCode').textContent = code;
+
+      if (mode === 'tip') {
+        document.getElementById('modalTitle').textContent = 'Mời Dev Ly Trà Sữa 15.000đ ☕';
+        document.getElementById('modalSubtitle').innerHTML = 'Chúc mừng bạn đã đòi được nợ! Tip nhỏ giúp dev duy trì server miễn phí.';
+        document.getElementById('modalAmountText').textContent = '15.000 VNĐ';
+      } else {
+        document.getElementById('modalTitle').textContent = 'Xóa Watermark & Mở Khóa Cấp 3–4';
+        document.getElementById('modalSubtitle').innerHTML = 'Thanh toán 1 lần duy nhất <strong>19.000đ</strong> qua VietQR — dùng không giới hạn.';
+        document.getElementById('modalAmountText').textContent = '19.000 VNĐ';
+      }
+
+      const qCanvas = document.getElementById('modalQrCanvas');
+      drawQrMatrix(qCanvas.getContext('2d'), 0, 0, 180, code);
+      modal.classList.remove('hidden');
+    }
+
+    function closePaywallModal() {
+      document.getElementById('paywallModal').classList.add('hidden');
+    }
+
+    // --- Event Listeners ---
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load saved pro state safely
+      try {
+        if (localStorage.getItem('doino_pro_unlocked') === '1') {
+          state.isPro = true;
+        }
+      } catch (e) {}
+
+      // Tabs
+      document.getElementById('tabBtnStudio').addEventListener('click', () => switchTab('studio'));
+      document.getElementById('tabBtnMessages').addEventListener('click', () => switchTab('messages'));
+      document.getElementById('tabBtnBusiness').addEventListener('click', () => switchTab('business'));
+      document.getElementById('backToStudioBtn').addEventListener('click', () => switchTab('studio'));
+
+      // Sound toggle
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        const icon = document.getElementById('soundIcon');
+        icon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+        if (window.lucide) lucide.createIcons();
+        showToast(state.soundEnabled ? 'Đã bật âm thanh hiệu ứng' : 'Đã tắt âm thanh');
+      });
+
+      // Template selection
+      document.querySelectorAll('.template-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.template = btn.getAttribute('data-template');
+          playSound('stamp');
+          syncUI();
+        });
+      });
+
+      // Form inputs
+      document.getElementById('debtorName').addEventListener('input', (e) => { state.debtorName = e.target.value; syncUI(); });
+      document.getElementById('creditorName').addEventListener('input', (e) => { state.creditorName = e.target.value; syncUI(); });
+      document.getElementById('debtAmount').addEventListener('input', (e) => { state.debtAmount = Math.max(0, Number(e.target.value) || 0); syncUI(); });
+      document.getElementById('debtReason').addEventListener('input', (e) => { state.debtReason = e.target.value; syncUI(); });
+      document.getElementById('daysOverdue').addEventListener('input', (e) => { state.daysOverdue = Number(e.target.value) || 1; syncUI(); });
+      document.getElementById('bankName').addEventListener('change', (e) => { state.bankName = e.target.value; syncUI(); });
+      document.getElementById('bankAccount').addEventListener('input', (e) => { state.bankAccount = e.target.value; syncUI(); });
+      document.getElementById('includeQrToggle').addEventListener('change', (e) => { state.includeQr = e.target.checked; syncUI(); });
+
+      // Quick amount chips
+      document.querySelectorAll('.amount-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.getAttribute('data-amount'));
+          state.debtAmount = val;
+          document.getElementById('debtAmount').value = val;
+          syncUI();
+        });
+      });
+
+      // Random Preset
+      let presetIdx = 0;
+      document.getElementById('randomPresetBtn').addEventListener('click', () => {
+        const p = PRESETS[presetIdx % PRESETS.length];
+        presetIdx++;
+        state.debtorName = p.debtorName;
+        state.creditorName = p.creditorName;
+        state.debtAmount = p.debtAmount;
+        state.debtReason = p.debtReason;
+        state.daysOverdue = p.daysOverdue;
+        state.template = p.template;
+
+        document.getElementById('debtorName').value = p.debtorName;
+        document.getElementById('creditorName').value = p.creditorName;
+        document.getElementById('debtAmount').value = p.debtAmount;
+        document.getElementById('debtReason').value = p.debtReason;
+        document.getElementById('daysOverdue').value = p.daysOverdue;
+        playSound('stamp');
+        syncUI();
+        showToast('Đã nạp kịch bản đòi nợ mới!');
+      });
+
+      // Copy Real VietQR Quick-Link
+      document.getElementById('copyVietQrLinkBtn').addEventListener('click', () => {
+        const desc = encodeURIComponent(`Tra no ${state.creditorName}`);
+        const url = `https://img.vietqr.io/image/${state.bankName}-${encodeURIComponent(state.bankAccount)}-compact2.png?amount=${state.debtAmount}&addInfo=${desc}`;
+        copyText(url, 'Đã copy link ảnh VietQR thật! Dán vào Zalo là hiện mã quét ngay.');
+      });
+
+      // Download PNG
+      document.getElementById('downloadPngBtn').addEventListener('click', () => {
+        const isProTemplate = state.template === 'court' || state.template === 'news';
+        if (isProTemplate && !state.isPro) {
+          openPaywallModal('pro');
+          return;
+        }
+        const canvas = document.getElementById('posterCanvas');
+        const link = document.createElement('a');
+        link.download = `trat-doi-no-${state.template}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        state.generatedCount++;
+        playSound('ting');
+        syncUI();
+        showToast('Đã tải xuống Poster HD (1080×1350)! Gửi cho con nợ ngay thôi!');
+      });
+
+      // Paywall buttons
+      document.getElementById('openPaywallBtn').addEventListener('click', () => {
+        if (state.isPro) {
+          showToast('Bạn đã mở khóa gói Pro rồi! Cứ thoải mái xuất trát nhé.');
+        } else {
+          openPaywallModal('pro');
+        }
+      });
+      document.getElementById('openPaywallFromOverlayBtn').addEventListener('click', () => openPaywallModal('pro'));
+      document.getElementById('tipDevBtn').addEventListener('click', () => openPaywallModal('tip'));
+      document.getElementById('closePaywallBtn').addEventListener('click', closePaywallModal);
+      document.getElementById('paywallModal').addEventListener('click', (e) => {
+        if (e.target.id === 'paywallModal') closePaywallModal();
+      });
+
+      // Simulate Payment
+      document.getElementById('simulatePaymentBtn').addEventListener('click', () => {
+        closePaywallModal();
+        playSound('ting');
+        if (window.confetti) {
+          confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        }
+        if (state.modalMode === 'pro') {
+          state.isPro = true;
+          try { localStorage.setItem('doino_pro_unlocked', '1'); } catch (e) {}
+          syncUI();
+          showToast('Ting ting! Đã mở khóa toàn bộ mẫu Pro & xóa watermark!');
+        } else {
+          showToast('Cảm ơn ly trà sữa của bạn! Chúc bạn sớm thu hồi 100% công nợ!');
+        }
+      });
+
+      // Business Simulator sliders
+      document.getElementById('simViews').addEventListener('input', (e) => { state.sim.views = Number(e.target.value); updateRevenueSim(); });
+      document.getElementById('simCtr').addEventListener('input', (e) => { state.sim.ctr = Number(e.target.value); updateRevenueSim(); });
+      document.getElementById('simConv').addEventListener('input', (e) => { state.sim.conv = Number(e.target.value); updateRevenueSim(); });
+      document.getElementById('simTip').addEventListener('input', (e) => { state.sim.tip = Number(e.target.value); updateRevenueSim(); });
+
+      if (window.lucide) lucide.createIcons();
+      syncUI();
+    });
+  </script>
+</body>
+</html>
